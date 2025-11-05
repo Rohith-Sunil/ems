@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -85,6 +85,287 @@
     </div>
     <script src="config.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustLedger – Blockchain Evidence Portal</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script src="https://unpkg.com/ipfs-http-client/dist/index.min.js"></script>
+
+    <style>
+      :root {
+        --primary-color: #182848;
+        --secondary-color: #4b6cb7;
+        --accent-color: #e74c3c;
+        --success-color: #27ae60;
+        --light-color: #f7f9fc;
+        --text-color: #1b1f3b;
+        --border-radius: 12px;
+        --shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #4b6cb7, #182848);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-color);
+        overflow: hidden;
+      }
+
+      /* Animated floating light effect */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.1),
+          transparent 70%
+        );
+        animation: float 10s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        from {
+          transform: translate(-120px, -120px);
+        }
+        to {
+          transform: translate(120px, 120px);
+        }
+      }
+
+      /* Auth Container */
+      .auth-container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        padding: 60px 70px; /* Increased inner padding */
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        width: 100%;
+        max-width: 550px; /* Wider container */
+        text-align: center;
+        color: #fff;
+        z-index: 1;
+      }
+
+      .auth-container h1 {
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        opacity: 0.85;
+        margin-bottom: 35px;
+        letter-spacing: 0.5px;
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 25px;
+      }
+      .tab-btn {
+        flex: 1;
+        background: none;
+        border: none;
+        color: #ccc;
+        font-size: 18px;
+        padding: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .tab-btn.active {
+        color: #fff;
+        border-bottom: 2px solid var(--secondary-color);
+      }
+
+      /* Form Styling */
+      .form-container h2 {
+        margin-bottom: 25px;
+        font-size: 24px;
+      }
+      .form-group {
+        margin-bottom: 24px; /* More space between fields */
+        text-align: left;
+      }
+      label {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 6px;
+        color: #eee;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+        border: none;
+        border-radius: var(--border-radius);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        outline: none;
+        transition: 0.2s ease-in-out;
+      }
+      input:focus,
+      select:focus {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      input::placeholder {
+        color: #aaa;
+      }
+
+      /* Buttons */
+      .btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: 0.3s;
+        letter-spacing: 0.3px;
+      }
+      .primary-btn {
+        background: var(--secondary-color);
+        color: #fff;
+      }
+      .primary-btn:hover {
+        background: #5a7edc;
+      }
+      .success-btn {
+        background: var(--success-color);
+        color: #fff;
+      }
+      .success-btn:hover {
+        background: #2ecc71;
+      }
+
+      /* Messages */
+      .message {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #f1f1f1;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .auth-container {
+          padding: 40px 30px;
+          max-width: 90%;
+        }
+        .auth-container h1 {
+          font-size: 30px;
+        }
+        .form-group {
+          margin-bottom: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="auth-container">
+        <h1>🔗 TrustLedger</h1>
+        <p class="subtitle">Blockchain Evidence Portal</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="login-tab">Login</button>
+          <button class="tab-btn" id="register-tab">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="form-container" id="login-form">
+          <h2>Login</h2>
+          <div class="form-group">
+            <label for="login-address">Ethereum Address:</label>
+            <input
+              type="text"
+              id="login-address"
+              placeholder="Your Ethereum address"
+              readonly
+            />
+          </div>
+          <div class="form-group">
+            <button id="connect-metamask" class="btn primary-btn">
+              Connect MetaMask
+            </button>
+          </div>
+          <div class="form-group">
+            <button id="login-btn" class="btn success-btn" disabled>
+              Login
+            </button>
+          </div>
+          <div id="login-message" class="message"></div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="form-container hidden" id="register-form">
+          <h2>Register</h2>
+          <div class="form-group">
+            <label for="register-address">Ethereum Address:</label>
+            <input
+              type="text"
+              id="register-address"
+              placeholder="Your Ethereum address"
+              readonly
+            />
+          </div>
+          <div class="form-group">
+            <label for="fullname">Full Name:</label>
+            <input
+              type="text"
+              id="fullname"
+              placeholder="Enter your full name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="role">Role:</label>
+            <select id="role">
+              <option value="">Select Role</option>
+              <option value="Police">Police</option>
+              <option value="Court">Court</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button id="register-connect-metamask" class="btn primary-btn">
+              Connect MetaMask
+            </button>
+          </div>
+          <div class="form-group">
+            <button id="register-btn" class="btn success-btn" disabled>
+              Register
+            </button>
+          </div>
+          <div id="register-message" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
     <script src="app.js"></script>
   </body>

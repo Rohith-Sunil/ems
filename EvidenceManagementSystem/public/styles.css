@@ -1,5 +1,5 @@
 /* Global Styles */
-:root {
+/* :root {
   --primary-color: #2c3e50;
   --secondary-color: #3498db;
   --accent-color: #e74c3c;
@@ -10,6 +10,26 @@
   --text-color: #2c3e50;
   --border-radius: 4px;
   --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+} */
+
+:root {
+  /* Primary Branding */
+  --primary-color: #1b263b; /* Deep navy blue – professional & trustworthy */
+  --secondary-color: #2e8bc0; /* Calm blue for highlights */
+  --accent-color: #c44536; /* Muted red for alerts/warnings */
+
+  /* Functional Status Colors */
+  --success-color: #3cb371; /* Medium green – success/verified */
+  --warning-color: #f0a500; /* Amber – caution or pending */
+
+  /* Neutrals */
+  --light-color: #f7f9fc; /* Light gray background */
+  --dark-color: #1f1f1f; /* Near black – for header/sidebar */
+  --text-color: #2e3a59; /* Slightly cool gray for text */
+
+  /* UI Elements */
+  --border-radius: 6px; /* Slightly smoother corners */
+  --box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
 * {
